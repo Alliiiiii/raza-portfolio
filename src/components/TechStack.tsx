@@ -1,77 +1,73 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Shield, Database, Cloud, Terminal, GitBranch } from "lucide-react";
+import { Shield, Globe, Radar, Network, Code2, Database } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
 
 const groups = [
   {
-    title: "Programming",
-    icon: Code2,
-    items: ["Python", "C++", "Java", "JavaScript", "PHP", "HTML/CSS"],
-  },
-  {
-    title: "Cybersecurity",
+    title: "Offensive Security",
     icon: Shield,
-    items: ["Ethical Hacking", "Network Security", "Cryptography", "Digital Forensics", "System Hardening", "Nmap", "Wireshark"],
+    items: ["Burp Suite", "OWASP ZAP", "Metasploit", "Nmap", "Nikto", "SQLmap", "ffuf", "Gobuster", "Hydra", "John the Ripper", "Hashcat", "Aircrack-ng", "Searchsploit", "SET"],
   },
   {
-    title: "Data & DB",
+    title: "Web App Security",
+    icon: Globe,
+    items: ["OWASP Top 10", "XSS", "SQL Injection", "CSRF", "SSRF", "IDOR", "Broken Access Control", "Auth & Session Flaws"],
+  },
+  {
+    title: "SOC & Defensive",
+    icon: Radar,
+    items: ["Wazuh SIEM", "Splunk", "Shuffle SOAR", "MITRE ATT&CK", "Log Analysis", "Incident Response", "Threat Detection", "Security Automation"],
+  },
+  {
+    title: "Network & Forensics",
+    icon: Network,
+    items: ["Wireshark", "tcpdump", "Netcat", "TCP/IP", "DNS", "TLS", "Autopsy", "Volatility", "Ghidra", "Binwalk"],
+  },
+  {
+    title: "Programming & Systems",
+    icon: Code2,
+    items: ["Python", "Bash", "C++", "Java", "JavaScript", "PHP", "Linux (Kali/Ubuntu)", "Docker", "Git & GitHub"],
+  },
+  {
+    title: "Data & Cloud",
     icon: Database,
-    items: ["MySQL", "SQL", "Data Cleaning", "Pandas", "NumPy"],
-  },
-  {
-    title: "Systems & Cloud",
-    icon: Cloud,
-    items: ["Linux Administration", "Cloud Computing", "SSH", "Firewalls", "Docker"],
-  },
-  {
-    title: "Tools",
-    icon: Terminal,
-    items: ["Git & GitHub", "VS Code", "WordPress", "Bash"],
-  },
-  {
-    title: "Practices",
-    icon: GitBranch,
-    items: ["Version Control", "REST APIs", "Auth & RBAC", "CI/CD basics"],
+    items: ["MySQL", "SQL", "SQLite", "Pandas", "NumPy", "Cloud Computing", "REST APIs"],
   },
 ];
 
 export default function TechStack() {
   return (
     <section id="stack" className="relative mx-auto max-w-6xl px-6 py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mb-12"
-      >
-        <p className="font-mono text-sm text-accent">02. stack</p>
-        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Tech Stack</h2>
-      </motion.div>
+      <SectionHeading index="02" label="stack" title="Technical Arsenal" />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g, i) => (
           <motion.div
             key={g.title}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="glass rounded-2xl p-6 transition hover:border-accent/40"
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: i * 0.07 }}
+            whileHover={{ y: -4 }}
+            className="glass group relative overflow-hidden rounded-2xl p-6 transition hover:border-accent/40"
           >
-            <div className="mb-4 flex items-center gap-3">
-              <g.icon className="text-accent" size={22} />
-              <h3 className="font-semibold text-white">{g.title}</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {g.items.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted transition hover:border-accent/50 hover:text-white"
-                >
-                  {item}
-                </span>
-              ))}
+            <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/5 blur-2xl transition group-hover:bg-accent/15" />
+            <div className="relative">
+              <div className="mb-4 flex items-center gap-3">
+                <g.icon className="text-accent" size={22} />
+                <h3 className="font-semibold text-white">{g.title}</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted transition hover:-translate-y-0.5 hover:border-accent/50 hover:text-white"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
         ))}

@@ -17,21 +17,34 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://raza-portfolio-lemon.vercel.app"),
-  title: "Raza Ali — Cybersecurity & ML",
+  title: "Raza Ali — Cybersecurity · Penetration Testing · SOC",
   description:
-    "Portfolio of Raza Ali, Cybersecurity & ML enthusiast and Python developer. PhishLens, data tooling, and security projects.",
-  keywords: ["Raza Ali", "Cybersecurity", "Machine Learning", "Python", "PhishLens"],
+    "Portfolio of Raza Ali — cybersecurity student and offensive-security practitioner. Penetration testing, SOC operations, threat detection and security automation.",
+  keywords: [
+    "Raza Ali",
+    "Cybersecurity",
+    "Penetration Testing",
+    "SOC Analyst",
+    "Wazuh",
+    "Burp Suite",
+    "OWASP Top 10",
+    "Threat Detection",
+    "Kali Linux",
+    "Python",
+  ],
   authors: [{ name: "Raza Ali" }],
   openGraph: {
-    title: "Raza Ali — Cybersecurity & ML",
-    description: "Cybersecurity & ML enthusiast. Python developer. Builder of PhishLens.",
+    title: "Raza Ali — Cybersecurity · Penetration Testing · SOC",
+    description:
+      "Cybersecurity student & offensive-security practitioner. Penetration testing, SOC operations and security automation.",
     type: "website",
     images: ["/screenshot.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Raza Ali — Cybersecurity & ML",
-    description: "Cybersecurity & ML enthusiast. Python developer. Builder of PhishLens.",
+    title: "Raza Ali — Cybersecurity · Penetration Testing · SOC",
+    description:
+      "Cybersecurity student & offensive-security practitioner. Penetration testing, SOC operations and security automation.",
     images: ["/screenshot.png"],
   },
 };
